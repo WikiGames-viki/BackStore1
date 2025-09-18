@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BackStore - Інтернет-магазин гаджетів</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --dark-bg: #1a1d21;
+            --header-bg: #2c2f33;
+            --success: #2ecc71;
+            --gray: #6c757d;
+            --border: #343a40;
+            --text-light: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header styles */
+        header {
+            background: var(--header-bg);
+            color: var(--text-light);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #ffd700;
+            font-size: 36px;
+        }
+        
+        .dragon {
+            display: inline-block;
+            margin-right: 10px;
+            position: relative;
+            animation: breatheFire 3s infinite;
+        }
+        
+        @keyframes breatheFire {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 20px #ff4500; }
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 45px 12px 15px;
+            border-radius: 30px;
+            border: 2px solid var(--border);
+            width: 300px;
+            background-color: #343a40;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary);
+            width: 350px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            cursor: pointer;
+        }
+        
+        .cart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cart-count {
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        nav {
+            margin-top: 15px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary) 0%, transparent 50%, var(--accent) 100%);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Categories */
+        .categories {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: var(--header-bg);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(58, 134, 255, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .category-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* Products */
+        .products {
+            margin: 40px 0;
+        }
+        
+        .catalog-container {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .catalog-sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+        
+        .filter-section {
+            background: var(--header-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .filter-options {
+            list-style: none;
+        }
+        
+        .filter-options li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-options input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .filter-options label {
+            cursor: pointer;
+        }
+        
+        .price-range {
+            width: 100%;
+            margin: 15px 0;
+        }
+        
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .catalog-content {
+            flex-grow: 1;
+        }
+        
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .sort-select {
+            background: var(--header-bg);
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-btn {
+            background: var(--header-bg);
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .product-card {
+            background: var(--header-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+        
+        .product-card.list-view {
+            flex-direction: row;
+            height: 150px;
+        }
+        
+        .product-card.list-view .product-image {
+            width: 150px;
+            height: 150px;
+            border-right: 1px solid var(--border);
+            border-bottom: none;
+        }
+        
+        .product-card.list-view .product-info {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        
+        .product-card.list-view .product-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+            height: auto;
+        }
+        
+        .product-card.list-view .product-description {
+            display: none;
+        }
+        
+        .product-card.list-view .product-actions {
+            margin-top: 10px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(58, 134, 255, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #2a2e32;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .product-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .buy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-grow: 1;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .buy-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        .details-btn {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .details-btn:hover {
+            background-color: rgba(58, 134, 255, 0.1);
+        }
+        
+        /* Product Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--header-bg);
+            margin: 40px auto;
+            border-radius: 12px;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            animation: modalFade 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-btn {
+            color: var(--gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: var(--text-light);
+        }
+        
+        .modal-body {
+            padding: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a2e32;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .modal-image img {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+        }
+        
+        .modal-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .modal-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .modal-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+        
+        .specs-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .specs-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .specs-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+        }
+        
+        .specs-list li span:first-child {
+            font-weight: 500;
+            width: 150px;
+            color: var(--gray);
+        }
+        
+        .specs-list li span:last-child {
+            color: var(--text-light);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Cart */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100%;
+            background-color: var(--header-bg);
+            z-index: 1000;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+        }
+        
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--dark-bg);
+        }
+        
+        .cart-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .cart-close {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .cart-close:hover {
+            color: var(--text-light);
+        }
+        
+        .cart-items {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a2e32;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .cart-item-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .cart-item-remove {
+            color: var(--gray);
+            cursor: pointer;
+            align-self: flex-start;
+        }
+        
+        .cart-item-remove:hover {
+            color: var(--secondary);
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background-color: var(--dark-bg);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-cart i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Info sections */
+        .info-section {
+            margin: 40px 0;
+            display: none;
+        }
+        
+        .info-section.active {
+            display: block;
+        }
+        
+        .info-content {
+            background: var(--header-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .info-content h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .info-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .info-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-content ul li {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--header-bg);
+            color: var(--text-light);
+            padding: 50px 0 20px;
+            margin-top: 80px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-box input {
+                width: 250px;
+            }
+            
+            .search-box input:focus {
+                width: 280px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .catalog-container {
+                flex-direction: column;
+            }
+            
+            .catalog-sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .catalog-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .product-card.list-view {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .product-card.list-view .product-image {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .search-box input:focus {
+                width: 100%;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+            
+            .cart-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-image, .modal-info {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="dragon">🐉</span>
+                    BackStore
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Пошук товарів...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="cart-btn" id="cartButton">
+                        <i class="fas fa-shopping-cart"></i>
+                        Кошик
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-category="all"><i class="fas fa-th-large"></i> Всі товари</a></li>
+                    <li><a href="#" class="nav-link" data-category="Смартфони"><i class="fas fa-mobile-alt"></i> Смартфони</a></li>
+                    <li><a href="#" class="nav-link" data-category="Ноутбуки"><i class="fas fa-laptop"></i> Ноутбуки</a></li>
+                    <li><a href="#" class="nav-link" data-category="Планшети"><i class="fas fa-tablet-alt"></i> Планшети</a></li>
+                    <li><a href="#" class="nav-link" data-category="Навушники"><i class="fas fa-headphones"></i> Навушники</a></li>
+                    <li><a href="#" class="nav-link" data-category="Телевізори"><i class="fas fa-tv"></i> Телевізори</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>BackStore - найкращі гаджети для вас</h1>
+                <p>Ми пропонуємо якісну електроніку за найкращими цінами з гарантією та швидкою доставкою по всій Україні</p>
+                <a href="#" class="btn">Перейти до каталогу</a>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <h2 class="section-title">
+                <i class="fas fa-list"></i>
+                Категорії товарів
+            </h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="Смартфони">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Смартфони</h3>
+                </div>
+                <div class="category-card" data-category="Ноутбуки">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Ноутбуки</h3>
+                </div>
+                <div class="category-card" data-category="Планшети">
+                    <i class="fas fa-tablet-alt"></i>
+                    <h3>Планшети</h3>
+                </div>
+                <div class="category-card" data-category="Навушники">
+                    <i class="fas fa-headphones"></i>
+                    <h3>Навушники</h3>
+                </div>
+                <div class="category-card" data-category="Телевізори">
+                    <i class="fas fa-tv"></i>
+                    <h3>Телевізори</h3>
+                </div>
+                <div class="category-card" data-category="Фототехніка">
+                    <i class="fas fa-camera"></i>
+                    <h3>Фототехніка</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="products">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                Каталог товарів
+            </h2>
+            
+            <div class="catalog-container">
+                <div class="catalog-sidebar">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Категорії</h3>
+                        <ul class="filter-options">
+                            <li>
+                                <input type="checkbox" id="cat-smartphones" checked>
+                                <label for="cat-smartphones">Смартфони</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="cat-laptops" checked>
+                                <label for="cat-laptops">Ноутбуки</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="cat-tablets" checked>
+                                <label for="cat-tablets">Планшети</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="cat-headphones" checked>
+                                <label for="cat-headphones">Навушники</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="cat-tvs" checked>
+                                <label for="cat-tvs">Телевізори</label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <h3 class="filter-title">Ціна</h3>
+                        <input type="range" min="0" max="100000" value="100000" class="price-range" id="priceRange">
+                        <div class="price-values">
+                            <span>0 ₴</span>
+                            <span id="maxPriceValue">100000 ₴</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <h3 class="filter-title">Бренди</h3>
+                        <ul class="filter-options">
+                            <li>
+                                <input type="checkbox" id="brand-samsung" checked>
+                                <label for="brand-samsung">Samsung</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="brand-apple" checked>
+                                <label for="brand-apple">Apple</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="brand-xiaomi" checked>
+                                <label for="brand-xiaomi">Xiaomi</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="brand-sony" checked>
+                                <label for="brand-sony">Sony</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="brand-lg" checked>
+                                <label for="brand-lg">LG</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="catalog-content">
+                    <div class="catalog-header">
+                        <div>
+                            <span>Знайдено товарів: </span>
+                            <span id="productsCount">35</span>
+                        </div>
+                        <div class="view-options">
+                            <select class="sort-select" id="sortSelect">
+                                <option value="popular">За популярністю</option>
+                                <option value="price-asc">Від дешевих до дорогих</option>
+                                <option value="price-desc">Від дорогих до дешевих</option>
+                                <option value="name">За назвою</option>
+                            </select>
+                            <div class="view-options">
+                                <button class="view-btn active" id="gridViewBtn"><i class="fas fa-th"></i></button>
+                                <button class="view-btn" id="listViewBtn"><i class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-grid" id="productGrid">
+                        <!-- Products will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Sections -->
+        <section class="info-section active" id="delivery-info">
+            <h2 class="section-title">
+                <i class="fas fa-truck"></i>
+                Доставка і оплата
+            </h2>
+            <div class="info-content">
+                <h3>Доставка по всій Україні</h3>
+                <p>Ми пропонуємо швидку та зручну доставку за такими варіантами:</p>
+                <ul>
+                    <li>Кур'єрська доставка по Києву - 100 грн (при замовленні від 5000 грн - безкоштовно)</li>
+                    <li>Доставка Новою Поштою - за тарифами перевізника (при замовленні від 7000 грн - безкоштовно)</li>
+                    <li>Самовивіз з нашого магазину - безкоштовно</li>
+                </ul>
+                <h3>Способи оплати</h3>
+                <ul>
+                    <li>Оплата готівкою при отриманні</li>
+                    <li>Безготівковий розрахунок для юридичних осіб</li>
+                    <li>Оплата карткою Visa/Mastercard онлайн</li>
+                    <li>Оплата через Apple Pay/Google Pay</li>
+                    <li>Розстрочка на 3-6 місяців</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="info-section" id="warranty-info">
+            <h2 class="section-title">
+                <i class="fas fa-shield-alt"></i>
+                Гарантія
+            </h2>
+            <div class="info-content">
+                <h3>Гарантійні зобов'язання</h3>
+                <p>Ми надаємо гарантію на всі товари, куплені в нашому магазині:</p>
+                <ul>
+                    <li>Гарантія на смартфони, ноутбуки та планшети - 12-24 місяці</li>
+                    <li>Гарантія на навушники та аксесуари - 6-12 місяців</li>
+                    <li>Гарантія на телевізори та монітори - 24-36 місяців</li>
+                </ul>
+                <p>У разі виникнення проблем з обладнанням протягом гарантійного терміну, ви можете звернутися до нашого сервісного центру для безкоштовного ремонту або заміни товару.</p>
+                <h3>Умови гарантії</h3>
+                <p>Гарантія діє за умови:</p>
+                <ul>
+                    <li>Відсутності механічних пошкоджень</li>
+                    <li>Відсутності слідів вологи</li>
+                    <li>Використання пристрою за призначенням</li>
+                    <li>Наявності гарантійного талона та чека</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="info-section" id="credit-info">
+            <h2 class="section-title">
+                <i class="fas fa-credit-card"></i>
+                Кредит
+            </h2>
+            <div class="info-content">
+                <h3>Оформлення кредиту</h3>
+                <p>Ми співпрацюємо з провідними банками України, щоб запропонувати вам вигідні умови кредитування:</p>
+                <ul>
+                    <li>Перший внесок від 10%</li>
+                    <li>Термін кредитування від 3 до 24 місяців</li>
+                    <li>Мінімальна процентна ставка</li>
+                    <li>Рішення за 15 хвилин</li>
+                </ul>
+                <h3>Необхідні документи</h3>
+                <ul>
+                    <li>Паспорт громадянина України</li>
+                    <li>Ідентифікаційний код</li>
+                    <li>Довідка про доходи (не завжди потрібна)</li>
+                </ul>
+                <p>Для оформлення кредиту зверніться до нашого менеджера в магазині або зателефонуйте за номером 0-800-123-456.</p>
+            </div>
+        </section>
+
+        <section class="info-section" id="bonus-info">
+            <h2 class="section-title">
+                <i class="fas fa-gift"></i>
+                Бонусна система
+            </h2>
+            <div class="info-content">
+                <h3>Накопичувальна бонусна програма</h3>
+                <p>Ставайте учасником нашої бонусної програми та отримуйте вигоду від кожної покупки:</p>
+                <ul>
+                    <li>5% від суми кожної покупки зарахуються на ваш бонусний рахунок</li>
+                    <li>Бонуси можна використовувати для оплати до 50% вартості наступної покупки</li>
+                    <li>Спеціальні пропозиції та знижки для постійних клієнтів</li>
+                    <li>Додаткові бонуси в день народження</li>
+                </ul>
+                <h3>Як стати учасником?</h3>
+                <p>Для участі в програмі достатньо:</p>
+                <ul>
+                    <li>Зареєструватися на сайті або в магазині</li>
+                    <li>Отримати бонусну картку</li>
+                    <li>Пред'являти картку при кожній покупці</li>
+                </ul>
+                <p>Бонусні кошти не згорають і діють протягом 12 місяців.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Деталі товару</h2>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3 class="cart-title">Ваш кошик</h3>
+            <span class="cart-close" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Всього:</span>
+                <span id="cartTotal">0 ₴</span>
+            </div>
+            <button class="checkout-btn">Оформити замовлення</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Про нас</h3>
+                    <p>BackStore - один з найбільших магазинів гаджетів в Україні. Ми пропонуємо якісну техніку за доступними цінами.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакти</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 0-800-123-456</li>
+                        <li><i class="fas fa-envelope"></i> info@backstore.ua</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Київ, вул. Примерная, 1</li>
+                        <li><i class="fas fa-clock"></i> Пн-Нд: 9:00 - 21:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Інформація</h3>
+                    <ul>
+                        <li><a href="#" class="info-link" data-info="delivery"><i class="fas fa-truck"></i> Доставка і оплата</a></li>
+                        <li><a href="#" class="info-link" data-info="warranty"><i class="fas fa-shield-alt"></i> Гарантія</a></li>
+                        <li><a href="#" class="info-link" data-info="credit"><i class="fas fa-credit-card"></i> Кредит</a></li>
+                        <li><a href="#" class="info-link" data-info="bonus"><i class="fas fa-gift"></i> Бонусна система</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 BackStore. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data
+        const products = [
+            // Smartphones
+            {
+                id: 1,
+                name: "Samsung Galaxy S23 Ultra",
+                category: "Смартфони",
+                price: 49999,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/ua/2302/gallery/ua-galaxy-s23-s918-sm-s918bzkdeua-534862917?$650_519_PNG$",
+                description: "Флагманський смартфон з найпотужнішими характеристиками на ринку.",
+                specs: {
+                    "Екран": "6.8'' Dynamic AMOLED 2X",
+                    "Процесор": "Snapdragon 8 Gen 2",
+                    "Пам'ять": "12/512 ГБ",
+                    "Камера": "200 Мп + 10 Мп + 12 Мп + 10 Мп",
+                    "Акумулятор": "5000 мАг",
+                    "ОС": "Android 13"
+                },
+                brand: "Samsung",
+                rating: 4.8
+            },
+            {
+                id: 2,
+                name: "iPhone 14 Pro Max",
+                category: "Смартфони",
+                price: 52999,
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-model-unselect-gallery-2-202209?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617539",
+                description: "Потужний смартфон від Apple з інноваційними функціями.",
+                specs: {
+                    "Екран": "6.7'' Super Retina XDR",
+                    "Процесор": "A16 Bionic",
+                    "Пам'ять": "6/256 ГБ",
+                    "Камера": "48 Мп + 12 Мп + 12 Мп",
+                    "Акумулятор": "4323 мАг",
+                    "ОС": "iOS 16"
+                },
+                brand: "Apple",
+                rating: 4.9
+            },
+            {
+                id: 3,
+                name: "Xiaomi Redmi Note 12 Pro",
+                category: "Смартфони",
+                price: 14999,
+                image: "https://i8.rozetka.ua/goods/19528585/xiaomi_redmi_note_12_pro_8_256_gb_gray_images_19528585198.jpg",
+                description: "Популярний смартфон з відмінним співвідношенням ціни та якості.",
+                specs: {
+                    "Екран": "6.67'' AMOLED",
+                    "Процесор": "MediaTek Dimensity 1080",
+                    "Пам'ять": "8/256 ГБ",
+                    "Камера": "50 Мп + 8 Мп + 2 Мп",
+                    "Акумулятор": "5000 мАг",
+                    "ОС": "Android 12"
+                },
+                brand: "Xiaomi",
+                rating: 4.5
+            },
+            {
+                id: 4,
+                name: "Google Pixel 7 Pro",
+                category: "Смартфони",
+                price: 36999,
+                image: "https://storage.googleapis.com/pixel_media/global/products/p7pro/p7pro_1.jpg",
+                description: "Смартфон з найкращою камерою на ринку від Google.",
+                specs: {
+                    "Екран": "6.7'' OLED",
+                    "Процесор": "Google Tensor G2",
+                    "Пам'ять": "12/128 ГБ",
+                    "Камера": "50 Мп + 48 Мп + 12 Мп",
+                    "Акумулятор": "5000 мАг",
+                    "ОС": "Android 13"
+                },
+                brand: "Google",
+                rating: 4.7
+            },
+            {
+                id: 5,
+                name: "Samsung Galaxy Z Fold5",
+                category: "Смартфони",
+                price: 79999,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/ua/2307/gallery/ua-galaxy-z-fold5-f946-sm-f946bzkdeua-534862917?$650_519_PNG$",
+                description: "Інноваційний складний смартфон з розширеними функціями.",
+                specs: {
+                    "Екран": "7.6'' Dynamic AMOLED 2X + 6.2''",
+                    "Процесор": "Snapdragon 8 Gen 2",
+                    "Пам'ять": "12/512 ГБ",
+                    "Камера": "50 Мп + 12 Мп + 10 Мп",
+                    "Акумулятор": "4400 мАг",
+                    "ОС": "Android 13"
+                },
+                brand: "Samsung",
+                rating: 4.6
+            },
+            {
+                id: 6,
+                name: "OnePlus 11",
+                category: "Смартфони",
+                price: 32999,
+                image: "https://image01.oneplus.net/ebp/202301/13/1-m00-4c-c5-cpgm2gocv_aabvopadkceafv_y327.png",
+                description: "Потужний смартфон з швидкою зарядкою та чистим Android.",
+                specs: {
+                    "Екран": "6.7'' LTPO3 AMOLED",
+                    "Процесор": "Snapdragon 8 Gen 2",
+                    "Пам'ять": "16/256 ГБ",
+                    "Камера": "50 Мп + 48 Мп + 32 Мп",
+                    "Акумулятор": "5000 мАг",
+                    "ОС": "OxygenOS 13"
+                },
+                brand: "OnePlus",
+                rating: 4.6
+            },
+            {
+                id: 7,
+                name: "Realme GT Neo 3",
+                category: "Смартфони",
+                price: 19999,
+                image: "https://image01.realme.net/general/20220321/1647839280846.png",
+                description: "Геймерський смартфон з потужним процесором та швидкою зарядкою.",
+                specs: {
+                    "Екран": "6.7'' AMOLED",
+                    "Процесор": "MediaTek Dimensity 8100",
+                    "Пам'ять": "12/256 ГБ",
+                    "Камера": "50 Мп + 8 Мп + 2 Мп",
+                    "Акумулятор": "4500 мАг",
+                    "ОС": "Realme UI 3.0"
+                },
+                brand: "Realme",
+                rating: 4.4
+            },
+            
+            // Laptops
+            {
+                id: 8,
+                name: "MacBook Air M2",
+                category: "Ноутбуки",
+                price: 49999,
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-midnight-select-20220606?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303665",
+                description: "Найдтонший та найпотужніший MacBook Air з чипом M2.",
+                specs: {
+                    "Екран": "13.6'' Liquid Retina",
+                    "Процесор": "Apple M2",
+                    "Пам'ять": "8/256 ГБ",
+                    "Графіка": "8-core GPU",
+                    "Акумулятор": "до 18 год",
+                    "ОС": "macOS Ventura"
+                },
+                brand: "Apple",
+                rating: 4.9
+            },
+            {
+                id: 9,
+                name: "Dell XPS 13",
+                category: "Ноутбуки",
+                price: 45999,
+                image: "https://i.dell.com/is/image/DellContent/content/dam/ss2/products/notebooks/xps-notebooks/xps-13-9320/media-gallery/notebook-xps-13-9320-touch-silver-gallery-1.psd?fmt=pjpg&pscan=auto&scl=1&wid=3331&hei=2417&qlt=100,0&resMode=sharp2&size=3331,2417",
+                description: "Преміальний ультрабук з безмежним дисплеєм 4K+.",
+                specs: {
+                    "Екран": "13.4'' 4K UHD+",
+                    "Процесор": "Intel Core i7-1250U",
+                    "Пам'ять": "16/512 ГБ",
+                    "Графіка": "Intel Iris Xe",
+                    "Акумулятор": "до 14 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "Dell",
+                rating: 4.7
+            },
+            {
+                id: 10,
+                name: "ASUS ROG Zephyrus G14",
+                category: "Ноутбуки",
+                price: 59999,
+                image: "https://dlcdnwebimgs.asus.com/gain/4EF4D8A2-0B1C-4CED-9D6F-52F34832A063/w1000/h732",
+                description: "Потужний геймерський ноутбук у компактному корпусі.",
+                specs: {
+                    "Екран": "14'' QHD 120Hz",
+                    "Процесор": "AMD Ryzen 9 6900HS",
+                    "Пам'ять": "32/1 ТБ",
+                    "Графіка": "GeForce RTX 3060",
+                    "Акумулятор": "до 10 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "ASUS",
+                rating: 4.8
+            },
+            {
+                id: 11,
+                name: "HP Spectre x360",
+                category: "Ноутбуки",
+                price: 51999,
+                image: "https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08285250.png",
+                description: "Трансформер преміум-класу з сенсорним екраном.",
+                specs: {
+                    "Екран": "13.5'' OLED 3K2K",
+                    "Процесор": "Intel Core i7-1255U",
+                    "Пам'ять": "16/512 ГБ",
+                    "Графіка": "Intel Iris Xe",
+                    "Акумулятор": "до 17 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "HP",
+                rating: 4.6
+            },
+            {
+                id: 12,
+                name: "Lenovo ThinkPad X1 Carbon",
+                category: "Ноутбуки",
+                price: 54999,
+                image: "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_Gen_10/ThinkPad_X1_Carbon_Gen_10_CTO_02.png",
+                description: "Бізнес-ноутбук з найвищою продуктивністю та надійністю.",
+                specs: {
+                    "Екран": "14'' WUXGA",
+                    "Процесор": "Intel Core i7-1260P",
+                    "Пам'ять": "16/512 ГБ",
+                    "Графіка": "Intel Iris Xe",
+                    "Акумулятор": "до 15 год",
+                    "ОС": "Windows 11 Pro"
+                },
+                brand: "Lenovo",
+                rating: 4.7
+            },
+            {
+                id: 13,
+                name: "Acer Predator Helios 300",
+                category: "Ноутбуки",
+                price: 42999,
+                image: "https://static.acer.com/up/Resource/Acer/Laptops/Predator_Herios_300/Image/20220325/Predator-Helios-300-PH315-55-black-modelmain.png",
+                description: "Доступний геймерський ноутбук з високою продуктивністю.",
+                specs: {
+                    "Екран": "15.6'' FHD 144Hz",
+                    "Процесор": "Intel Core i7-11800H",
+                    "Пам'ять": "16/512 ГБ",
+                    "Графіка": "GeForce RTX 3060",
+                    "Акумулятор": "до 6 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "Acer",
+                rating: 4.5
+            },
+            {
+                id: 14,
+                name: "Microsoft Surface Laptop 5",
+                category: "Ноутбуки",
+                price: 47999,
+                image: "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Surface-Laptop-5-Content-Card-13-5-Inch-Platinum-Alcantara?wid=380&hei=213&fit=crop",
+                description: "Елегантний ноутбук з чудовою продуктивністю та дисплеєм.",
+                specs: {
+                    "Екран": "13.5'' PixelSense",
+                    "Процесор": "Intel Core i7-1255U",
+                    "Пам'ять": "16/512 ГБ",
+                    "Графіка": "Intel Iris Xe",
+                    "Акумулятор": "до 18 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "Microsoft",
+                rating: 4.6
+            },
+            
+            // Tablets
+            {
+                id: 15,
+                name: "iPad Pro 12.9''",
+                category: "Планшети",
+                price: 47999,
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-finish-select-202212-11inch-space-gray-wifi_FMT_WHH?wid=1000&hei=1000&fmt=jpeg&qlt=90&.v=1671143321219",
+                description: "Потужний планшет для професійної роботи та творчості.",
+                specs: {
+                    "Екран": "12.9'' Liquid Retina XDR",
+                    "Процесор": "Apple M2",
+                    "Пам'ять": "8/256 ГБ",
+                    "Камера": "12 Мп + 10 Мп",
+                    "Акумулятор": "до 10 год",
+                    "ОС": "iPadOS 16"
+                },
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 16,
+                name: "Samsung Galaxy Tab S8 Ultra",
+                category: "Планшети",
+                price: 44999,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/ua/2202/gallery/ua-galaxy-tab-s8-ultra-sm-x906-sm-x906nzadsea-531338428?$650_519_PNG$",
+                description: "Планшет з великим екраном для продуктивності та розваг.",
+                specs: {
+                    "Екран": "14.6'' Super AMOLED",
+                    "Процесор": "Snapdragon 8 Gen 1",
+                    "Пам'ять": "12/256 ГБ",
+                    "Камера": "13 Мп + 6 Мп",
+                    "Акумулятор": "11200 мАг",
+                    "ОС": "Android 12"
+                },
+                brand: "Samsung",
+                rating: 4.7
+            },
+            {
+                id: 17,
+                name: "Microsoft Surface Pro 9",
+                category: "Планшети",
+                price: 51999,
+                image: "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Surface-Pro-9-Content-Card-Platinum-Intel-Evo?wid=380&hei=213&fit=crop",
+                description: "Універсальний планшет-трансформер для роботи та творчості.",
+                specs: {
+                    "Екран": "13'' PixelSense",
+                    "Процесор": "Intel Core i7-1255U",
+                    "Пам'ять": "16/256 ГБ",
+                    "Графіка": "Intel Iris Xe",
+                    "Акумулятор": "до 15.5 год",
+                    "ОС": "Windows 11"
+                },
+                brand: "Microsoft",
+                rating: 4.6
+            },
+            {
+                id: 18,
+                name: "iPad Air 5",
+                category: "Планшети",
+                price: 32999,
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-202203?wid=1000&hei=1000&fmt=jpeg&qlt=90&.v=1645065731310",
+                description: "Потужний та універсальний планшет за доступною ціною.",
+                specs: {
+                    "Екран": "10.9'' Liquid Retina",
+                    "Процесор": "Apple M1",
+                    "Пам'ять": "8/64 ГБ",
+                    "Камера": "12 Мп",
+                    "Акумулятор": "до 10 год",
+                    "ОС": "iPadOS 16"
+                },
+                brand: "Apple",
+                rating: 4.7
+            },
+            {
+                id: 19,
+                name: "Xiaomi Pad 5",
+                category: "Планшети",
+                price: 15999,
+                image: "https://i01.appmifile.com/v1/MI_18455B3E4DA706226CF7535A58E875F0267/pms_1630551585.79267828.png",
+                description: "Бюджетний планшет з якісним дисплеєм та хорошою продуктивністю.",
+                specs: {
+                    "Екран": "11'' IPS LCD",
+                    "Процесор": "Snapdragon 860",
+                    "Пам'ять": "6/128 ГБ",
+                    "Камера": "13 Мп",
+                    "Акумулятор": "8720 мАг",
+                    "ОС": "Android 11"
+                },
+                brand: "Xiaomi",
+                rating: 4.3
+            },
+            {
+                id: 20,
+                name: "Huawei MatePad Pro",
+                category: "Планшети",
+                price: 24999,
+                image: "https://consumer-res.huawei.com/content/dam/huawei-cbg-site/common/mkt/support/faq/2020/202007211080/202007211080.jpg",
+                description: "Планшет з гарним дизайном та високоякісним дисплеєм.",
+                specs: {
+                    "Екран": "12.6'' OLED",
+                    "Процесор": "Kirin 9000E",
+                    "Пам'ять": "8/256 ГБ",
+                    "Камера": "13 Мп + 8 Мп + 3D",
+                    "Акумулятор": "10050 мАг",
+                    "ОС": "HarmonyOS"
+                },
+                brand: "Huawei",
+                rating: 4.4
+            },
+            {
+                id: 21,
+                name: "Lenovo Tab P12 Pro",
+                category: "Планшети",
+                price: 28999,
+                image: "https://p5.tc.cdn.lenovo.com/p5tc/laptop/lenovo-tablets-tab-p12-pro/tab-p12-pro-gallery-1.png",
+                description: "Продуктивний планшет з великим дисплеєм для роботи та розваг.",
+                specs: {
+                    "Екран": "12.6'' OLED",
+                    "Процесор": "Snapdragon 870",
+                    "Пам'ять": "8/256 ГБ",
+                    "Камера": "13 Мп + 5 Мп",
+                    "Акумулятор": "10200 мАг",
+                    "ОС": "Android 11"
+                },
+                brand: "Lenovo",
+                rating: 4.5
+            },
+            
+            // Headphones
+            {
+                id: 22,
+                name: "Sony WH-1000XM5",
+                category: "Навушники",
+                price: 12999,
+                image: "https://www.sony.com.ua/image/5a6bf6c8994e0b7ae4c6e2c4a083e3f3?fmt=pjpeg&wid=165&bgcolor=FFFFFF&bgc=FFFFFF",
+                description: "Навушники з найкращим шумозаглушенням у своєму класі.",
+                specs: {
+                    "Тип": "Накладні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 30 год",
+                    "З'єднання": "Bluetooth 5.2",
+                    "Вага": "250 г",
+                    "Кольори": "Чорний, сріблястий"
+                },
+                brand: "Sony",
+                rating: 4.8
+            },
+            {
+                id: 23,
+                name: "Apple AirPods Max",
+                category: "Навушники",
+                price: 24999,
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-max-spacegray-select-202011?wid=470&hei=556&fmt=jpeg&qlt=95&.v=1604709293000",
+                description: "Преміум-навушники від Apple з високоякісним звуком.",
+                specs: {
+                    "Тип": "Накладні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 20 год",
+                    "З'єднання": "Bluetooth 5.0",
+                    "Вага": "385 г",
+                    "Кольори": "5 кольорів"
+                },
+                brand: "Apple",
+                rating: 4.7
+            },
+            {
+                id: 24,
+                name: "Bose QuietComfort 45",
+                category: "Навушники",
+                price: 11999,
+                image: "https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/headphones/qc45/product_silo_images/qc45_black_ec_01.psd/jpeg?imwidth=1250",
+                description: "Комфортні навушники з чудовим шумозаглушенням.",
+                specs: {
+                    "Тип": "Накладні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 24 год",
+                    "З'єднання": "Bluetooth 5.1",
+                    "Вага": "238 г",
+                    "Кольори": "Чорний, білий"
+                },
+                brand: "Bose",
+                rating: 4.6
+            },
+            {
+                id: 25,
+                name: "Sennheiser Momentum 4",
+                category: "Навушники",
+                price: 13999,
+                image: "https://en-us.sennheiser.com/assets/global/momentum-4-wireless/01_product_image/momentum_4_wireless_product_image_black_angle.png",
+                description: "Навушники з відмінним звуком та стильним дизайном.",
+                specs: {
+                    "Тип": "Накладні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 60 год",
+                    "З'єднання": "Bluetooth 5.2",
+                    "Вага": "293 г",
+                    "Кольори": "Чорний, білий"
+                },
+                brand: "Sennheiser",
+                rating: 4.7
+            },
+            {
+                id: 26,
+                name: "JBL Tour One",
+                category: "Навушники",
+                price: 9999,
+                image: "https://www.jbl.com.ua/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw9c1cdf1d/JBL_Tour_ONE_Product%20Image_Black_Charging%20Case_707.png?sw=535&sh=535",
+                description: "Навушники для мандрівників з якісним звуком.",
+                specs: {
+                    "Тип": "Накладні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 25 год",
+                    "З'єднання": "Bluetooth 5.0",
+                    "Вага": "268 г",
+                    "Кольори": "Чорний"
+                },
+                brand: "JBL",
+                rating: 4.4
+            },
+            {
+                id: 27,
+                name: "Samsung Galaxy Buds2 Pro",
+                category: "Навушники",
+                price: 7999,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/ua/2208/gallery/ua-galaxy-buds2-pro-r510-sm-r510nzbaeua-533368299?$650_519_PNG$",
+                description: "Бездротові навушники-вкладыші з гарним звуком.",
+                specs: {
+                    "Тип": "Внутрішньоканальні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 8 год (до 29 з футляром)",
+                    "З'єднання": "Bluetooth 5.3",
+                    "Вага": "5.5 г (кожен)",
+                    "Кольори": "Фіолетовий, білий, чорний"
+                },
+                brand: "Samsung",
+                rating: 4.5
+            },
+            {
+                id: 28,
+                name: "Beats Fit Pro",
+                category: "Навушники",
+                price: 8999,
+                image: "https://beats.com.ua/image/cache/catalog/Beats/Fit%20Pro/beats-fit-pro-black-1-1000x1000.jpg",
+                description: "Спортивні навушники з фіксацією для активного способу життя.",
+                specs: {
+                    "Тип": "Внутрішньоканальні бездротові",
+                    "Шумозаглушення": "Активне",
+                    "Акумулятор": "до 7 год (до 30 з футляром)",
+                    "З'єднання": "Bluetooth 5.0",
+                    "Вага": "5.6 г (кожен)",
+                    "Кольори": "4 кольори"
+                },
+                brand: "Beats",
+                rating: 4.4
+            },
+            
+            // TVs
+            {
+                id: 29,
+                name: "Samsung QN90B Neo QLED",
+                category: "Телевізори",
+                price: 69999,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/ua/qe65qn90batxxh/gallery/ua-qled-tv-qn90b-qe65qn90batxxh-532072821?$650_519_PNG$",
+                description: "Преміум-телевізор з технологією Neo QLED та Mini LED.",
+                specs: {
+                    "Діагональ": "65''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "Neo QLED, Mini LED",
+                    "HDR": "HDR10+, HLG",
+                    "Smart TV": "Tizen",
+                    "Гнізда": "4x HDMI 2.1, 3x USB"
+                },
+                brand: "Samsung",
+                rating: 4.8
+            },
+            {
+                id: 30,
+                name: "LG C2 OLED",
+                category: "Телевізори",
+                price: 64999,
+                image: "https://www.lg.com/ua/images/tvs/md07565086/gallery/OLED55C2_350_D.jpg",
+                description: "Телевізор з ідеальним OLED-дисплеєм та ігровими функціями.",
+                specs: {
+                    "Діагональ": "55''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "OLED",
+                    "HDR": "Dolby Vision, HDR10, HLG",
+                    "Smart TV": "webOS",
+                    "Гнізда": "4x HDMI 2.1, 3x USB"
+                },
+                brand: "LG",
+                rating: 4.7
+            },
+            {
+                id: 31,
+                name: "Sony X95K",
+                category: "Телевізори",
+                price: 75999,
+                image: "https://www.sony.com.ua/image/ffa16b0c6d5d5b6c1d7c7c7c7c7c7c7c?fmt=pjpeg&wid=1250&bgcolor=FFFFFF&bgc=FFFFFF",
+                description: "Флагманський телевізор з технологією Mini LED та когнітивним процесором.",
+                specs: {
+                    "Діагональ": "65''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "Mini LED",
+                    "HDR": "Dolby Vision, HDR10, HLG",
+                    "Smart TV": "Google TV",
+                    "Гнізда": "4x HDMI 2.1, 2x USB"
+                },
+                brand: "Sony",
+                rating: 4.9
+            },
+            {
+                id: 32,
+                name: "Xiaomi Mi Q1",
+                category: "Телевізори",
+                price: 24999,
+                image: "https://i01.appmifile.com/v1/MI_18455B3E4DA706226CF7535A58E875F0267/pms_1622797979.79810879.png",
+                description: "Доступний телевізор з якісним QLED-дисплеєм.",
+                specs: {
+                    "Діагональ": "55''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "QLED",
+                    "HDR": "HDR10+, HLG",
+                    "Smart TV": "Android TV",
+                    "Гнізда": "3x HDMI 2.0, 2x USB"
+                },
+                brand: "Xiaomi",
+                rating: 4.3
+            },
+            {
+                id: 33,
+                name: "Philips Ambilight",
+                category: "Телевізори",
+                price: 32999,
+                image: "https://www.philips.com.ua/c-dam/b2c/category_tvs/ambilight/55pus8536_69-1000x1000.png",
+                description: "Телевізор з унікальною технологією підсвітки Ambilight.",
+                specs: {
+                    "Діагональ": "55''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "LED",
+                    "HDR": "HDR10+, HLG",
+                    "Smart TV": "Android TV",
+                    "Гнізда": "4x HDMI 2.0, 3x USB"
+                },
+                brand: "Philips",
+                rating: 4.5
+            },
+            {
+                id: 34,
+                name: "TCL C835",
+                category: "Телевізори",
+                price: 39999,
+                image: "https://www.tcl.com/content/dam/tcl/levant/product/tv/2022/c835/main-c835.png",
+                description: "Телевізор з Mini LED та високою якістю зображення.",
+                specs: {
+                    "Діагональ": "65''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "Mini LED",
+                    "HDR": "Dolby Vision, HDR10, HLG",
+                    "Smart TV": "Google TV",
+                    "Гнізда": "4x HDMI 2.1, 2x USB"
+                },
+                brand: "TCL",
+                rating: 4.4
+            },
+            {
+                id: 35,
+                name: "Hisense U8H",
+                category: "Телевізори",
+                price: 44999,
+                image: "https://hisense-ua.com/wp-content/uploads/2022/09/65U8HQ.png",
+                description: "Яскравий телевізор з технологією Quantum Dot та Mini LED.",
+                specs: {
+                    "Діагональ": "65''",
+                    "Роздільна здатність": "4K UHD",
+                    "Технологія": "ULED, Quantum Dot, Mini LED",
+                    "HDR": "Dolby Vision, HDR10, HLG",
+                    "Smart TV": "Google TV",
+                    "Гнізда": "4x HDMI 2.1, 2x USB"
+                },
+                brand: "Hisense",
+                rating: 4.5
+            }
+        ];
+
+        // DOM elements
+        const productGrid = document.getElementById('productGrid');
+        const productModal = document.getElementById('productModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.getElementById('closeModal');
+        const cartButton = document.getElementById('cartButton');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.querySelector('.cart-count');
+        const searchInput = document.getElementById('searchInput');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const infoLinks = document.querySelectorAll('.info-link');
+        const infoSections = document.querySelectorAll('.info-section');
+        const priceRange = document.getElementById('priceRange');
+        const maxPriceValue = document.getElementById('maxPriceValue');
+        const productsCount = document.getElementById('productsCount');
+        const sortSelect = document.getElementById('sortSelect');
+        const gridViewBtn = document.getElementById('gridViewBtn');
+        const listViewBtn = document.getElementById('listViewBtn');
+
+        // Cart array
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentCategory = 'all';
+        let currentProducts = [...products];
+        let currentView = 'grid';
+
+        // Display products
+        function displayProducts() {
+            productGrid.innerHTML = '';
+            
+            if (currentProducts.length === 0) {
+                productGrid.innerHTML = '<div class="empty-cart"><i class="fas fa-search"></i><p>Товари не знайдено</p></div>';
+                productsCount.textContent = '0';
+                return;
+            }
+            
+            productsCount.textContent = currentProducts.length;
+            
+            currentProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = `product-card ${currentView === 'list' ? 'list-view' : ''}`;
+                
+                // Generate star rating
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(product.rating)) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === Math.ceil(product.rating) && !Number.isInteger(product.rating)) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x300?text=Зображення+відсутнє'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            ${stars} <span>${product.rating}</span>
+                        </div>
+                        <div class="product-price">${product.price.toLocaleString()} ₴</div>
+                        <div class="product-actions">
+                            <button class="buy-btn" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Купити
+                            </button>
+                            <button class="details-btn" onclick="showProductDetails(${product.id})">
+                                <i class="fas fa-info-circle"></i> Деталі
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Filter products by category
+        function filterProductsByCategory(category) {
+            currentCategory = category;
+            if (category === 'all') {
+                currentProducts = [...products];
+            } else {
+                currentProducts = products.filter(product => product.category === category);
+            }
+            applyFilters();
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            const maxPrice = parseInt(priceRange.value);
+            const categoryFilters = Array.from(document.querySelectorAll('.filter-options input[type="checkbox"]'))
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.id.replace('cat-', '').replace('brand-', ''));
+            
+            // Filter by category
+            let filteredProducts = [...products];
+            if (currentCategory !== 'all') {
+                filteredProducts = filteredProducts.filter(product => product.category === currentCategory);
+            }
+            
+            // Filter by price
+            filteredProducts = filteredProducts.filter(product => product.price <= maxPrice);
+            
+            // Filter by brand/category checkboxes
+            const categoryCheckboxes = Array.from(document.querySelectorAll('#cat-smartphones, #cat-laptops, #cat-tablets, #cat-headphones, #cat-tvs'))
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.id.replace('cat-', ''));
+            
+            const brandCheckboxes = Array.from(document.querySelectorAll('#brand-samsung, #brand-apple, #brand-xiaomi, #brand-sony, #brand-lg'))
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.id.replace('brand-', ''));
+            
+            if (categoryCheckboxes.length > 0 && currentCategory === 'all') {
+                filteredProducts = filteredProducts.filter(product => {
+                    const categoryMap = {
+                        'smartphones': 'Смартфони',
+                        'laptops': 'Ноутбуки',
+                        'tablets': 'Планшети',
+                        'headphones': 'Навушники',
+                        'tvs': 'Телевізори'
+                    };
+                    return categoryCheckboxes.includes(Object.keys(categoryMap).find(key => categoryMap[key] === product.category));
+                });
+            }
+            
+            if (brandCheckboxes.length > 0) {
+                filteredProducts = filteredProducts.filter(product => brandCheckboxes.includes(product.brand.toLowerCase()));
+            }
+            
+            // Sort products
+            const sortOption = sortSelect.value;
+            switch (sortOption) {
+                case 'price-asc':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default:
+                    // Popularity (default) - sort by rating
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+            }
+            
+            currentProducts = filteredProducts;
+            displayProducts();
+        }
+
+        // Search products
+        function searchProducts(query) {
+            if (!query) {
+                applyFilters();
+                return;
+            }
+            
+            const lowerQuery = query.toLowerCase();
+            currentProducts = products.filter(product => 
+                product.name.toLowerCase().includes(lowerQuery) || 
+                product.description.toLowerCase().includes(lowerQuery) ||
+                product.category.toLowerCase().includes(lowerQuery) ||
+                product.brand.toLowerCase().includes(lowerQuery)
+            );
+            displayProducts();
+            
+            // Hide all info sections when searching
+            infoSections.forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+
+        // Show product details
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                let specsHTML = '';
+                for (const [key, value] of Object.entries(product.specs)) {
+                    specsHTML += `<li><span>${key}:</span> <span>${value}</span></li>`;
+                }
+                
+                // Generate star rating
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(product.rating)) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === Math.ceil(product.rating) && !Number.isInteger(product.rating)) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                modalBody.innerHTML = `
+                    <div class="modal-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x300?text=Зображення+відсутнє'">
+                    </div>
+                    <div class="modal-info">
+                        <h2 class="modal-title">${product.name}</h2>
+                        <div class="product-rating">
+                            ${stars} <span>${product.rating}</span>
+                        </div>
+                        <div class="modal-price">${product.price.toLocaleString()} ₴</div>
+                        <p class="modal-description">${product.description}</p>
+                        
+                        <h3 class="specs-title">Характеристики:</h3>
+                        <ul class="specs-list">
+                            ${specsHTML}
+                        </ul>
+                        
+                        <div class="modal-actions">
+                            <button class="buy-btn" onclick="addToCart(${product.id}); closeProductModal();">
+                                <i class="fas fa-shopping-cart"></i> Додати до кошика
+                            </button>
+                            <button class="details-btn" onclick="closeProductModal()">
+                                <i class="fas fa-arrow-left"></i> Назад
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productModal.style.display = 'block';
+            }
+        }
+
+        // Close product modal
+        function closeProductModal() {
+            productModal.style.display = 'none';
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                
+                // Show notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background-color: var(--success);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    animation: fadeIn 0.3s, fadeOut 0.3s 2.7s forwards;
+                `;
+                notification.innerHTML = `<i class="fas fa-check-circle"></i> Товар додано до кошика!`;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 3000);
+            }
+        }
+
+        // Update cart
+        function updateCart() {
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>Кошик порожній</p></div>';
+                cartTotal.textContent = '0 ₴';
+            } else {
+                let itemsHTML = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/80x80?text=Зображення+відсутнє'">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">${item.price.toLocaleString()} ₴ × ${item.quantity}</div>
+                            </div>
+                            <div class="cart-item-remove" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-times"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = itemsHTML;
+                cartTotal.textContent = `${total.toLocaleString()} ₴`;
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Show info section
+        function showInfoSection(sectionId) {
+            // Hide all products and other info sections
+            document.querySelector('.products').style.display = 'none';
+            infoSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected info section
+            document.getElementById(sectionId + '-info').classList.add('active');
+            
+            // Scroll to info section
+            document.getElementById(sectionId + '-info').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show products section
+        function showProductsSection() {
+            // Hide all info sections
+            infoSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show products section
+            document.querySelector('.products').style.display = 'block';
+            
+            // Scroll to products
+            document.querySelector('.products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Change view mode
+        function changeViewMode(mode) {
+            currentView = mode;
+            productGrid.className = mode === 'grid' ? 'product-grid' : 'product-list';
+            displayProducts();
+            
+            // Update active button
+            if (mode === 'grid') {
+                gridViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+            } else {
+                gridViewBtn.classList.remove('active');
+                listViewBtn.classList.add('active');
+            }
+        }
+
+        // Event listeners
+        closeModal.addEventListener('click', closeProductModal);
+        
+        cartButton.addEventListener('click', () => {
+            cartModal.style.display = 'flex';
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                closeProductModal();
+            }
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+        });
+
+        // Navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = link.getAttribute('data-category');
+                
+                // Update active class
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Filter products
+                filterProductsByCategory(category);
+                
+                // Show products section
+                showProductsSection();
+            });
+        });
+
+        // Category cards
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                
+                // Update active class in navigation
+                navLinks.forEach(navLink => {
+                    navLink.classList.remove('active');
+                    if (navLink.getAttribute('data-category') === category) {
+                        navLink.classList.add('active');
+                    }
+                });
+                
+                // Filter products
+                filterProductsByCategory(category);
+                
+                // Show products section
+                showProductsSection();
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', () => {
+            searchProducts(searchInput.value);
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchProducts(searchInput.value);
+            }
+        });
+
+        document.querySelector('.search-box i').addEventListener('click', () => {
+            searchProducts(searchInput.value);
+        });
+
+        // Info links
+        infoLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const infoType = link.getAttribute('data-info');
+                showInfoSection(infoType);
+            });
+        });
+
+        // Price range filter
+        priceRange.addEventListener('input', () => {
+            maxPriceValue.textContent = `${parseInt(priceRange.value).toLocaleString()} ₴`;
+            applyFilters();
+        });
+
+        // Checkbox filters
+        document.querySelectorAll('.filter-options input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', applyFilters);
+        });
+
+        // Sort select
+        sortSelect.addEventListener('change', applyFilters);
+
+        // View mode buttons
+        gridViewBtn.addEventListener('click', () => changeViewMode('grid'));
+        listViewBtn.addEventListener('click', () => changeViewMode('list'));
+
+        // Initialize
+        displayProducts();
+        updateCart();
+        maxPriceValue.textContent = `${parseInt(priceRange.value).toLocaleString()} ₴`;
+    </script>
+</body>
+</html>
